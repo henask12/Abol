@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { brand, locales, type Locale } from "./config";
 
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+// Explicit URL wins; on Vercel fall back to the project's production domain.
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : "http://localhost:3000");
 
 /** Shared metadata for a localized page: title, description, hreflang alternates and Open Graph. */
 export function pageMetadata(
