@@ -1,0 +1,10 @@
+import type { Locale } from "./config";
+import type { Dictionary } from "./dictionaries/en";
+
+const dictionaries: Record<Locale, () => Promise<Dictionary>> = {
+  en: () => import("./dictionaries/en").then((m) => m.default),
+  am: () => import("./dictionaries/am").then((m) => m.default),
+  fr: () => import("./dictionaries/fr").then((m) => m.default),
+};
+
+export const getDictionary = (locale: Locale) => dictionaries[locale]();
