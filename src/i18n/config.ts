@@ -17,7 +17,7 @@ export const hasLocale = (l: string): l is Locale =>
  */
 export const brand = {
   name: "Abol",
-  email: "hello@abol.example", // TODO: real inbox
+  email: "hello@abollabs.com", // needs email hosting set up on abollabs.com
   phone: "+000 000 000 000", // TODO: e.g. "+251 911 000 000"
   whatsapp: "", // digits only, with country code, e.g. "251911000000"
   telegram: "", // username without @, e.g. "abol_support"
